@@ -1,0 +1,10 @@
+{
+  "name": "NASDAQ AI TRADER",
+  "short_name": "NASDAQ AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1118",
+  "theme_color": "#0b1118",
+  "description": "Mobile-first Nasdaq trading analysis and risk planning assistant",
+  "icons": []
+}

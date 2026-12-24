@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
+<title>NASDAQ AI TRADER</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1118;--panel:#111b26;--panel2:#162331;--line:#263747;--muted:#91a4b7;--text:#e8f0f7;--green:#31d39a;--red:#ff657a;--amber:#f2bd57;--blue:#66b7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:18px 16px 12px;border-bottom:1px solid var(--line);background:#0d151e;position:sticky;top:0;z-index:5}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand h1{font-size:17px;letter-spacing:1.5px;margin:0;font-weight:800}.sub{color:var(--muted);font-size:11px;letter-spacing:.8px}
+.pill{border:1px solid #725d2c;color:var(--amber);background:#2a2418;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 14px;background:#0d151e;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 12px;border-radius:7px;font-size:12px}
+nav button.active{background:#203347;color:#fff;border-color:#42627d}
+main{padding:14px;max-width:900px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px;margin-bottom:11px}
+.label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.value{font-size:23px;font-weight:750;margin-top:5px}.muted{color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{font-size:13px;font-weight:750;letter-spacing:.7px;margin:5px 0 10px}
+.status{display:inline-flex;align-items:center;gap:6px;color:var(--amber);font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block}
+.chart{height:190px;position:relative;background:linear-gradient(180deg,#101c28,#0e1721);border-radius:7px;overflow:hidden;margin-top:10px}
+.chart svg{width:100%;height:100%}.chart-note{position:absolute;top:9px;left:10px;font-size:10px;color:var(--muted)}
+.btn{border:1px solid #38516a;background:#1a3043;color:#eaf4ff;padding:10px 12px;border-radius:7px;font-weight:650;font-size:12px;cursor:pointer}
+.btn.primary{background:#126b53;border-color:#198466}.btn.warn{background:#4a3820;border-color:#80612c}.btn.full{width:100%}
+input,select{width:100%;background:#0c151e;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:10px;font-size:14px;margin:5px 0 10px}
+label{display:block;color:var(--muted);font-size:11px;margin-top:8px}
+.metric{padding:10px;background:var(--panel2);border-radius:7px}.metric strong{display:block;font-size:17px;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:10px;text-transform:uppercase}
+.hidden{display:none!important}.notice{font-size:11px;color:var(--muted);line-height:1.5}.signal{border-left:3px solid var(--amber);padding-left:10px}.footer{padding:20px 14px 35px;text-align:center;color:#6e8295;font-size:10px}
+@media(min-width:700px){main{padding:22px}.value{font-size:27px}.chart{height:260px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div><h1>NASDAQ AI TRADER</h1><div class="sub">TRADING INTELLIGENCE TERMINAL · V1.0</div></div><span class="pill">SIMULATION MODE</span></div>
+</header>
+<nav>
+ <button class="active" data-tab="overview">Overview</button><button data-tab="analysis">Analysis</button><button data-tab="risk">Risk desk</button><button data-tab="journal">Journal</button>
+</nav>
+<main>
+<section id="overview">
+ <div class="row"><div><div class="label">Primary instrument</div><div style="font-size:18px;font-weight:750">NASDAQ 100</div><div class="sub">Broker symbol to be confirmed · IFX</div></div><span class="status"><i class="dot"></i> LIVE FEED NOT CONNECTED</span></div>
+ <div class="grid" style="margin-top:12px">
+  <div class="card"><div class="label">Market price</div><div class="value">— —</div><div class="sub">Waiting for trusted data source</div></div>
+  <div class="card"><div class="label">Market bias</div><div class="value amber">UNCONFIRMED</div><div class="sub">No signal generated</div></div>
+  <div class="card"><div class="label">Scalp timeframe</div><div class="value">M5</div><div class="sub">Short-term structure</div></div>
+  <div class="card"><div class="label">Intraday timeframe</div><div class="value">M15 / H1</div><div class="sub">Directional context</div></div>
+ </div>
+ <div class="card"><div class="row"><div class="section-title">PRICE ACTION WORKSPACE</div><span class="pill">DEMO VIEW</span></div>
+  <div class="chart"><div class="chart-note">Illustrative chart only · not market prices</div>
+   <svg viewBox="0 0 700 210" preserveAspectRatio="none">
+    <g stroke="#263747" stroke-width="1"><path d="M0 40H700M0 80H700M0 120H700M0 160H700M100 0V210M200 0V210M300 0V210M400 0V210M500 0V210M600 0V210"/></g>
+    <path d="M0 150 L40 142 L80 155 L120 130 L160 138 L200 108 L240 120 L280 91 L320 105 L360 75 L400 89 L440 62 L480 82 L520 55 L560 69 L600 43 L640 57 L700 32" fill="none" stroke="#31d39a" stroke-width="2.5"/>
+    <path d="M0 150 L40 142 L80 155 L120 130 L160 138 L200 108 L240 120 L280 91 L320 105 L360 75 L400 89 L440 62 L480 82 L520 55 L560 69 L600 43 L640 57 L700 32 L700 210 L0 210Z" fill="#31d39a" opacity=".06"/>
+   </svg>
+  </div>
+ </div>
+ <div class="card"><div class="section-title">ASSISTANT STATUS</div><div class="signal"><strong class="amber">WAIT — DATA REQUIRED</strong><p class="notice">The app will not invent prices or BUY/SELL calls. Connect a verified Nasdaq feed before analysis becomes active.</p></div></div>
+ <div class="card"><div class="section-title">TODAY'S CHECKLIST</div><div id="checks">
+  <label><input type="checkbox" style="width:auto;margin-right:7px"> Confirm instrument and broker feed</label>
+  <label><input type="checkbox" style="width:auto;margin-right:7px"> Check H1 direction and key levels</label>
+  <label><input type="checkbox" style="width:auto;margin-right:7px"> Wait for M15 setup confirmation</label>
+  <label><input type="checkbox" style="width:auto;margin-right:7px"> Define stop and risk before entry</label>
+ </div></div>
+</section>
+<section id="analysis" class="hidden">
+ <div class="section-title">TECHNICAL ANALYSIS WORKSHEET</div>
+ <div class="card"><div class="row"><strong>Multi-timeframe read</strong><span class="pill">MANUAL INPUT</span></div>
+ <label>H1 market structure</label><select id="h1"><option>Not assessed</option><option>Bullish</option><option>Bearish</option><option>Range / sideways</option></select>
+ <label>M15 structure</label><select id="m15"><option>Not assessed</option><option>Bullish</option><option>Bearish</option><option>Range / sideways</option></select>
+ <label>M5 trigger</label><select id="m5"><option>Not assessed</option><option>Bullish rejection / break</option><option>Bearish rejection / break</option><option>No confirmation</option></select>
+ <label>Key level / context notes</label><input id="levels" placeholder="e.g. prior day high, support zone…">
+ <button class="btn primary full" onclick="assess()">Assess setup</button><div id="assessment" class="notice" style="margin-top:12px">Complete the fields to receive a rule-based checklist. This is not a live signal.</div></div>
+ <div class="card"><strong>Rules used in V1</strong><p class="notice">Directional alignment matters: H1 provides context, M15 defines the setup, and M5 supplies the trigger. Conflicting timeframes or missing confirmation produce WAIT.</p></div>
+</section>
+<section id="risk" class="hidden">
+ <div class="section-title">RISK DESK · POSITION PLANNER</div>
+ <div class="card">
+  <label>Account balance (currency amount)</label><input id="balance" type="number" min="0" placeholder="e.g. 5000">
+  <label>Risk per trade (%)</label><input id="riskpct" type="number" min="0.1" max="2" step=".1" value="0.5">
+  <label>Entry price</label><input id="entry" type="number" step="any" placeholder="Entry">
+  <label>Stop-loss price</label><input id="stop" type="number" step="any" placeholder="Stop loss">
+  <label>Take-profit price</label><input id="target" type="number" step="any" placeholder="Take profit">
+  <label>Value per point per lot (from your broker contract specification)</label><input id="pointvalue" type="number" step="any" placeholder="Do not guess — check IFX specification">
+  <button class="btn primary full" onclick="calcRisk()">Calculate risk plan</button>
+  <div id="riskresult" class="notice" style="margin-top:12px">Enter values to calculate. Position size is only valid when broker point value and contract rules are confirmed.</div>
+ </div>
+ <p class="notice">The calculator estimates risk from your inputs. It does not account automatically for spread, commission, slippage, currency conversion or changing margin requirements.</p>
+</section>
+<section id="journal" class="hidden">
+ <div class="section-title">TRADE JOURNAL</div>
+ <div class="card">
+  <label>Instrument</label><input value="Nasdaq 100" id="jmarket">
+  <label>Direction</label><select id="direction"><option>BUY</option><option>SELL</option></select>
+  <label>Entry / exit notes</label><input id="jnotes" placeholder="Setup, entry, exit and lesson">
+  <label>Result (account currency; use minus for loss)</label><input id="pnl" type="number" step="any" placeholder="e.g. 125 or -60">
+  <button class="btn primary full" onclick="addTrade()">Save journal entry</button>
+ </div>
+ <div class="card"><div class="row"><strong>Recorded trades</strong><button class="btn" onclick="clearJournal()">Clear entries</button></div><div id="trades" class="notice">No trades recorded yet.</div></div>
+</section>
+</main>
+<div class="footer">NASDAQ AI TRADER · V1.0 · EDUCATIONAL TOOL<br>Not investment advice. No live data, broker connection or order execution is enabled.</div>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['overview','analysis','risk','journal'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+function assess(){let a=document.getElementById('h1').value,b=document.getElementById('m15').value,c=document.getElementById('m5').value;let out=document.getElementById('assessment');if(a==='Not assessed'||b==='Not assessed'||c==='Not assessed'){out.innerHTML='<b class="amber">WAIT — incomplete assessment.</b> Select all three timeframes.';return}let bullish=a==='Bullish'&&b==='Bullish'&&c==='Bullish rejection / break';let bearish=a==='Bearish'&&b==='Bearish'&&c==='Bearish rejection / break';if(bullish)out.innerHTML='<b class="green">BULLISH CONDITIONS ALIGN.</b> Review entry location, stop placement, event risk and reward-to-risk. This is a checklist result, not an instruction to trade.';else if(bearish)out.innerHTML='<b class="red">BEARISH CONDITIONS ALIGN.</b> Review entry location, stop placement, event risk and reward-to-risk. This is a checklist result, not an instruction to trade.';else out.innerHTML='<b class="amber">WAIT — NO ALIGNMENT.</b> Conflicting or unconfirmed timeframes. Avoid forcing a setup.';}
+function calcRisk(){let bal=+balance.value,rp=+riskpct.value,e=+entry.value,s=+stop.value,t=+target.value,pv=+pointvalue.value;let out=document.getElementById('riskresult');if(!(bal>0&&rp>0&&rp<=2&&e>0&&s>0&&t>0&&pv>0)||e===s){out.innerHTML='<b class="amber">Missing or invalid inputs.</b> Risk is capped at 2% in this planner. Confirm point value with your broker.';return}let dist=Math.abs(e-s),reward=Math.abs(t-e),cash=bal*rp/100,units=cash/(dist*pv);out.innerHTML=`<div class="grid"><div class="metric"><span class="label">Risk budget</span><strong>${cash.toFixed(2)}</strong></div><div class="metric"><span class="label">Stop distance</span><strong>${dist.toFixed(2)} pts</strong></div><div class="metric"><span class="label">Reward / risk</span><strong>${(reward/dist).toFixed(2)}R</strong></div><div class="metric"><span class="label">Estimated lots</span><strong>${units.toFixed(3)}</strong></div></div><p>Estimated size assumes the point value is correctly entered and excludes trading costs. Verify with IFX before any live trade.</p>`;}
+let journal=[];function render(){let el=document.getElementById('trades');if(!journal.length){el.textContent='No trades recorded yet.';return}el.innerHTML='<table><tr><th>Market / side</th><th>Notes</th><th>Result</th></tr>'+journal.map(x=>`<tr><td>${x.market}<br>${x.dir}</td><td>${x.notes||'—'}</td><td class="${x.pnl>=0?'green':'red'}">${x.pnl.toFixed(2)}</td></tr>`).join('')+'</table>';}
+function addTrade(){let pnlv=Number(document.getElementById('pnl').value);if(document.getElementById('pnl').value===''||!Number.isFinite(pnlv)){alert('Enter a valid trade result first.');return}journal.unshift({market:jmarket.value,dir:direction.value,notes:jnotes.value,pnl:pnlv});render();jnotes.value='';pnl.value='';}
+function clearJournal(){if(confirm('Clear all journal entries in this session?')){journal=[];render();}}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
