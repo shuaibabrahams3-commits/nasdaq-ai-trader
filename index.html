@@ -41,14 +41,15 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 </nav>
 <main>
 <section id="overview">
- <div class="row"><div><div class="label">Primary instrument</div><div style="font-size:18px;font-weight:750">NASDAQ 100</div><div class="sub">Broker symbol to be confirmed · IFX</div></div><span class="status"><i class="dot"></i> LIVE FEED NOT CONNECTED</span></div>
+ <div class="row"><div><div class="label">Market reference</div><div style="font-size:18px;font-weight:750">NASDAQ-100 ETF · QQQ</div><div class="sub">Reference instrument only · not IFX CFD (T100.ifx_m)</div></div><span class="status" id="feedStatus"><i class="dot"></i> CONNECTING</span></div>
  <div class="grid" style="margin-top:12px">
-  <div class="card"><div class="label">Market price</div><div class="value">— —</div><div class="sub">Waiting for trusted data source</div></div>
+  <div class="card"><div class="label">QQQ reference price (USD)</div><div class="value" id="marketPrice">— —</div><div class="sub" id="marketMeta">Waiting for Twelve Data quote</div></div>
   <div class="card"><div class="label">Market bias</div><div class="value amber">UNCONFIRMED</div><div class="sub">No signal generated</div></div>
   <div class="card"><div class="label">Scalp timeframe</div><div class="value">M5</div><div class="sub">Short-term structure</div></div>
   <div class="card"><div class="label">Intraday timeframe</div><div class="value">M15 / H1</div><div class="sub">Directional context</div></div>
  </div>
- <div class="card"><div class="row"><div class="section-title">PRICE ACTION WORKSPACE</div><span class="pill">DEMO VIEW</span></div>
+ <div class="card"><div class="row"><div class="section-title">MARKET DATA CONNECTION</div><button class="btn" id="refreshQuote" onclick="loadQuote()">Refresh quote</button></div><p class="notice" id="feedMessage">QQQ is used as a Nasdaq-100 market reference because the NDX index is restricted on the current free data plan. QQQ is an ETF and its price is not the same as the Nasdaq-100 index or your IFX CFD.</p><div class="sub">Source: Twelve Data · Quote status will be shown below. No guaranteed real-time entitlement.</div></div>
+ <div class="card"><div class="row"><div class="section-title">PRICE ACTION WORKSPACE</div><span class="pill">ILLUSTRATIVE CHART</span></div>
   <div class="chart"><div class="chart-note">Illustrative chart only · not market prices</div>
    <svg viewBox="0 0 700 210" preserveAspectRatio="none">
     <g stroke="#263747" stroke-width="1"><path d="M0 40H700M0 80H700M0 120H700M0 160H700M100 0V210M200 0V210M300 0V210M400 0V210M500 0V210M600 0V210"/></g>
@@ -101,9 +102,30 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
  <div class="card"><div class="row"><strong>Recorded trades</strong><button class="btn" onclick="clearJournal()">Clear entries</button></div><div id="trades" class="notice">No trades recorded yet.</div></div>
 </section>
 </main>
-<div class="footer">NASDAQ AI TRADER · V1.0 · EDUCATIONAL TOOL<br>Not investment advice. No live data, broker connection or order execution is enabled.</div>
+<div class="footer">NASDAQ AI TRADER · V1.1 · EDUCATIONAL TOOL<br>QQQ quote connection enabled. Chart remains illustrative; no IFX broker connection or order execution.</div>
 <script>
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['overview','analysis','risk','journal'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
+const API_BASE='https://nasdaq-ai-trader-api.shuaibabrahams3.workers.dev';
+async function loadQuote(){
+ const status=document.getElementById('feedStatus'),price=document.getElementById('marketPrice'),meta=document.getElementById('marketMeta'),message=document.getElementById('feedMessage'),button=document.getElementById('refreshQuote');
+ status.innerHTML='<i class="dot"></i> CHECKING';button.disabled=true;button.textContent='Loading…';
+ try{
+  const response=await fetch(`${API_BASE}/api/v1/market/quote?symbol=QQQ`,{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok||data.error)throw new Error(data.error||`Request failed (${response.status})`);
+  const value=Number(data.price);
+  if(!Number.isFinite(value))throw new Error('Provider returned no usable price.');
+  price.textContent=`$${value.toFixed(2)}`;
+  const stamp=data.datetime|| (data.timestamp?new Date(Number(data.timestamp)*1000).toISOString():'Timestamp unavailable');
+  meta.textContent=`${data.name||'Invesco QQQ'} · ${data.exchange||'Exchange unavailable'} · Provider time: ${stamp}`;
+  status.innerHTML='<i class="dot" style="background:var(--green)"></i> QUOTE RECEIVED';
+  message.textContent='A quote was received from Twelve Data. This does not establish that the quote is real-time under your current plan. QQQ is an ETF reference, not the Nasdaq-100 index or your IFX CFD.';
+ }catch(error){
+  status.innerHTML='<i class="dot" style="background:var(--red)"></i> FEED ERROR';
+  message.textContent=`Could not retrieve QQQ: ${error.message}. Check the backend connection and try again.`;
+ }finally{button.disabled=false;button.textContent='Refresh quote';}
+}
+loadQuote();
 function assess(){let a=document.getElementById('h1').value,b=document.getElementById('m15').value,c=document.getElementById('m5').value;let out=document.getElementById('assessment');if(a==='Not assessed'||b==='Not assessed'||c==='Not assessed'){out.innerHTML='<b class="amber">WAIT — incomplete assessment.</b> Select all three timeframes.';return}let bullish=a==='Bullish'&&b==='Bullish'&&c==='Bullish rejection / break';let bearish=a==='Bearish'&&b==='Bearish'&&c==='Bearish rejection / break';if(bullish)out.innerHTML='<b class="green">BULLISH CONDITIONS ALIGN.</b> Review entry location, stop placement, event risk and reward-to-risk. This is a checklist result, not an instruction to trade.';else if(bearish)out.innerHTML='<b class="red">BEARISH CONDITIONS ALIGN.</b> Review entry location, stop placement, event risk and reward-to-risk. This is a checklist result, not an instruction to trade.';else out.innerHTML='<b class="amber">WAIT — NO ALIGNMENT.</b> Conflicting or unconfirmed timeframes. Avoid forcing a setup.';}
 function calcRisk(){let bal=+balance.value,rp=+riskpct.value,e=+entry.value,s=+stop.value,t=+target.value,pv=+pointvalue.value;let out=document.getElementById('riskresult');if(!(bal>0&&rp>0&&rp<=2&&e>0&&s>0&&t>0&&pv>0)||e===s){out.innerHTML='<b class="amber">Missing or invalid inputs.</b> Risk is capped at 2% in this planner. Confirm point value with your broker.';return}let dist=Math.abs(e-s),reward=Math.abs(t-e),cash=bal*rp/100,units=cash/(dist*pv);out.innerHTML=`<div class="grid"><div class="metric"><span class="label">Risk budget</span><strong>${cash.toFixed(2)}</strong></div><div class="metric"><span class="label">Stop distance</span><strong>${dist.toFixed(2)} pts</strong></div><div class="metric"><span class="label">Reward / risk</span><strong>${(reward/dist).toFixed(2)}R</strong></div><div class="metric"><span class="label">Estimated lots</span><strong>${units.toFixed(3)}</strong></div></div><p>Estimated size assumes the point value is correctly entered and excludes trading costs. Verify with IFX before any live trade.</p>`;}
 let journal=[];function render(){let el=document.getElementById('trades');if(!journal.length){el.textContent='No trades recorded yet.';return}el.innerHTML='<table><tr><th>Market / side</th><th>Notes</th><th>Result</th></tr>'+journal.map(x=>`<tr><td>${x.market}<br>${x.dir}</td><td>${x.notes||'—'}</td><td class="${x.pnl>=0?'green':'red'}">${x.pnl.toFixed(2)}</td></tr>`).join('')+'</table>';}
