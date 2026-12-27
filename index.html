@@ -89,7 +89,34 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
  <label>M5 trigger</label><select id="m5"><option>Not assessed</option><option>Bullish rejection / break</option><option>Bearish rejection / break</option><option>No confirmation</option></select>
  <label>Key level / context notes</label><input id="levels" placeholder="e.g. prior day high, support zone…">
  <button class="btn primary full" onclick="assess()">Assess setup</button><div id="assessment" class="notice" style="margin-top:12px">Complete the fields to receive a rule-based checklist. This is not a live signal.</div></div>
- <div class="card"><strong>Rules used in V1</strong><p class="notice">Directional alignment matters: H1 provides context, M15 defines the setup, and M5 supplies the trigger. Conflicting timeframes or missing confirmation produce WAIT.</p></div>
+<div class="card"><strong>Rules used in V1</strong><p class="notice">Directional alignment matters: H1 provides context, M15 defines the setup, and M5 supplies the trigger. Conflicting timeframes or missing confirmation produce WAIT.</p></div>
+<div class="card" id="aiMarketAnalyst">
+  <h2>🤖 AI Market Analyst</h2>
+  <p>Combined technical and fundamental market analysis.</p>
+
+  <label for="aiSymbol">Instrument</label>
+  <input id="aiSymbol" type="text" placeholder="e.g. QQQ, EUR/USD, BTC/USD">
+
+  <label for="aiTimeframe">Timeframe</label>
+  <select id="aiTimeframe">
+    <option value="5min">5 minutes</option>
+    <option value="15min">15 minutes</option>
+    <option value="1h" selected>1 hour</option>
+    <option value="4h">4 hours</option>
+    <option value="1day">Daily</option>
+  </select>
+
+  <label for="aiNews">Additional market news (optional)</label>
+  <textarea id="aiNews" placeholder="Add relevant news or events..."></textarea>
+
+  <button id="runAIAnalysis" type="button">
+    Analyse Market
+  </button>
+
+  <div id="aiAnalysisResult">
+    <p>Your AI market analysis will appear here.</p>
+  </div>
+</div>
 </section>
 <section id="risk" class="hidden">
  <div class="section-title">RISK DESK · POSITION PLANNER</div>
