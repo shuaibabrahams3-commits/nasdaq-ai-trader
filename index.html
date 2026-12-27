@@ -146,6 +146,48 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 </main>
 <div class="footer">NASDAQ AI TRADER · V1.2 · EDUCATIONAL TOOL<br>Selectable Twelve Data quote symbols. Chart remains illustrative; no IFX broker connection or order execution.</div>
 <script>
+ <script>
+document.getElementById("runAIAnalysis").addEventListener("click", async () => {
+  const button = document.getElementById("runAIAnalysis");
+  const result = document.getElementById("aiAnalysisResult");
+
+  const symbol = document.getElementById("aiSymbol").value.trim();
+  const timeframe = document.getElementById("aiTimeframe").value;
+  const news = document.getElementById("aiNews").value.trim();
+
+  if (!symbol) {
+    result.textContent = "Please enter an instrument first.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Analysing...";
+  result.textContent = "Connecting to AI Market Analyst...";
+
+  try {
+    const response = await fetch(
+      "https://nasdaq-ai-trader-api.shuaibabrahams3.workers.dev/api/v1/ai/analyse",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbol, timeframe, news })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Analysis failed");
+
+    result.textContent = data.analysis || "No analysis returned.";
+
+  } catch (error) {
+    result.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Analyse Market";
+  }
+});
+</script>
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['overview','analysis','risk','journal'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));}));
 const API_BASE='https://nasdaq-ai-trader-api.shuaibabrahams3.workers.dev';
 function updateInstrumentInfo(){
